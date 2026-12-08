@@ -1,0 +1,158 @@
+{
+  "nodes": [
+    {
+      "id": "internet",
+      "name": "Internet",
+      "kind": "internet"
+    },
+    {
+      "id": "dish",
+      "name": "Antena Starlink",
+      "kind": "dish",
+      "ip": "192.168.100.1",
+      "location": "antena + roteador"
+    },
+    {
+      "id": "mesh-2f",
+      "name": "SegundoAndar",
+      "kind": "mesh_node",
+      "ip": "192.168.1.35",
+      "location": "2º andar"
+    },
+    {
+      "id": "mesh-1f",
+      "name": "PrimeiroAndar",
+      "kind": "mesh_node",
+      "ip": "192.168.1.242",
+      "location": "1º andar"
+    },
+    {
+      "id": "phone",
+      "name": "Celular",
+      "kind": "client",
+      "ip": "192.168.1.28"
+    },
+    {
+      "id": "notebook",
+      "name": "Notebook",
+      "kind": "client",
+      "ip": "192.168.1.30"
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "kind": "client",
+      "ip": "192.168.1.31"
+    },
+    {
+      "id": "tv-room",
+      "name": "TV da sala",
+      "kind": "client",
+      "ip": "192.168.1.40"
+    },
+    {
+      "id": "tv",
+      "name": "Smart TV",
+      "kind": "client",
+      "ip": "192.168.1.226"
+    },
+    {
+      "id": "console",
+      "name": "Videogame",
+      "kind": "client",
+      "ip": "192.168.1.50"
+    },
+    {
+      "id": "camera",
+      "name": "Câmera",
+      "kind": "client",
+      "ip": "192.168.1.103"
+    }
+  ],
+  "links": [
+    {
+      "source": "dish",
+      "target": "internet",
+      "medium": "satellite",
+      "nominal_mbps": 250
+    },
+    {
+      "source": "mesh-2f",
+      "target": "dish",
+      "medium": "wifi",
+      "nominal_mbps": 80,
+      "signal_dbm": -66,
+      "capacity_mbps": 650,
+      "band": "5 GHz"
+    },
+    {
+      "source": "mesh-1f",
+      "target": "dish",
+      "medium": "wifi",
+      "nominal_mbps": 40,
+      "signal_dbm": -87,
+      "capacity_mbps": 243,
+      "band": "5 GHz"
+    },
+    {
+      "source": "phone",
+      "target": "mesh-2f",
+      "medium": "wifi",
+      "nominal_mbps": 30,
+      "signal_dbm": -55,
+      "capacity_mbps": 1201,
+      "band": "5 GHz"
+    },
+    {
+      "source": "notebook",
+      "target": "mesh-2f",
+      "medium": "wifi",
+      "nominal_mbps": 60,
+      "signal_dbm": -52,
+      "capacity_mbps": 1201,
+      "band": "5 GHz"
+    },
+    {
+      "source": "tablet",
+      "target": "mesh-2f",
+      "medium": "wifi",
+      "nominal_mbps": 15,
+      "signal_dbm": -74,
+      "capacity_mbps": 324,
+      "band": "5 GHz"
+    },
+    {
+      "source": "tv-room",
+      "target": "dish",
+      "medium": "ethernet",
+      "nominal_mbps": 25
+    },
+    {
+      "source": "tv",
+      "target": "dish",
+      "medium": "wifi",
+      "nominal_mbps": 30,
+      "signal_dbm": -78,
+      "capacity_mbps": 292,
+      "band": "5 GHz"
+    },
+    {
+      "source": "console",
+      "target": "dish",
+      "medium": "wifi",
+      "nominal_mbps": 40,
+      "signal_dbm": -61,
+      "capacity_mbps": 866,
+      "band": "5 GHz"
+    },
+    {
+      "source": "camera",
+      "target": "mesh-1f",
+      "medium": "wifi",
+      "nominal_mbps": 8,
+      "signal_dbm": -71,
+      "capacity_mbps": 72,
+      "band": "2.4 GHz"
+    }
+  ]
+}
